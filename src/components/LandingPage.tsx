@@ -559,6 +559,9 @@ export const LandingPage: React.FC = () => {
             <span>MANDISETU 2.0 · {t.tagline}</span>
             <span>India-Wide Agritech Marketplace &amp; Farmer Intelligence (28 States · 8 UTs)</span>
           </div>
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 pt-1">
+            This website was created by Vedant Chaudhari.
+          </p>
         </div>
       </footer>
     </div>

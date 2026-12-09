@@ -79,11 +79,14 @@ const WorkspaceShell: React.FC = () => {
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
           {renderContent()}
         </main>
-        <footer className="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 no-print">
+        <footer className="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 no-print space-y-2">
           <div className="flex items-start gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-xs text-slate-600 dark:text-slate-400">
             <ShieldAlert className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
             <p>{t.common.disclaimer}</p>
           </div>
+          <p className="text-[11px] text-slate-400 dark:text-slate-500 px-1">
+            This website was created by Vedant Chaudhari.
+          </p>
         </footer>
       </div>
       <VoiceAssistant />

@@ -1,0 +1,427 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Public role registry for authenticated MANDISETU users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["farmer", "fpo_admin", "buyer"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "preferredLanguage": { "type": "string", "enum": ["mr", "hi", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "FarmerPrivateProfile": {
+      "title": "FarmerPrivateProfile",
+      "description": "Isolated PII, land records (7/12, 8A), crop, and facility data owned strictly by the farmer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "taluka": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pinCode": { "type": "string", "maxLength": 12 },
+        "preferredLanguage": { "type": "string", "enum": ["mr", "hi", "en"] },
+        "farmLocationNote": { "type": "string", "maxLength": 200 },
+        "gpsLat": { "type": "number" },
+        "gpsLon": { "type": "number" },
+        "detailsConfirmed": { "type": "boolean" },
+        "totalAreaAcres": { "type": "number" },
+        "ownershipType": { "type": "string", "maxLength": 60 },
+        "surveyGatNumber": { "type": "string", "maxLength": 60 },
+        "sevenTwelveInfo": { "type": "string", "maxLength": 500 },
+        "eightAInfo": { "type": "string", "maxLength": 500 },
+        "irrigationType": { "type": "string", "maxLength": 100 },
+        "soilType": { "type": "string", "maxLength": 100 },
+        "waterSource": { "type": "string", "maxLength": 100 },
+        "currentCrops": { "type": "array" },
+        "previousCrops": { "type": "array" },
+        "season": { "type": "string", "maxLength": 40 },
+        "cultivationAreaAcres": { "type": "number" },
+        "expectedProductionQuintals": { "type": "number" },
+        "expectedHarvestDate": { "type": "string", "maxLength": 30 },
+        "fpoMembership": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "state", "district", "taluka", "village", "preferredLanguage", "updatedAt"]
+    },
+    "FarmDocument": {
+      "title": "FarmDocument",
+      "description": "Metadata for private farmer documents in the Document Vault.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["7_12_utara", "8a_utara", "land_record", "farmer_certificate", "scheme_doc", "crop_doc", "other"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sizeBytes": { "type": "number" },
+        "uploadStatus": { "type": "string", "enum": ["uploaded_unverified", "pending_review"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "title", "fileName", "mimeType", "sizeBytes", "uploadStatus", "createdAt", "updatedAt"]
+    },
+    "FpoPool": {
+      "title": "FpoPool",
+      "description": "Collective FPO selling pool created and managed by FPO Admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fpoName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "poolTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "commodity": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "targetTons": { "type": "number" },
+        "pooledTons": { "type": "number" },
+        "bonusPerQuintal": { "type": "number" },
+        "referenceMandiPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "filling", "locked", "dispatched", "completed"] },
+        "interestedFarmersCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "fpoName", "poolTitle", "commodity", "grade", "targetTons", "pooledTons", "status", "createdAt", "updatedAt"]
+    },
+    "PoolContribution": {
+      "title": "PoolContribution",
+      "description": "Farmer produce contribution request to an FPO pool.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "poolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "crop": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "quantityTons": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "poolId", "farmerUid", "farmerName", "village", "crop", "quantityTons", "status", "createdAt"]
+    },
+    "TransportBooking": {
+      "title": "TransportBooking",
+      "description": "Farmer transport booking or shared truck space reservation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "originVillage": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetMandi": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "vehicleType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "isShared": { "type": "boolean" },
+        "quantityTons": { "type": "number" },
+        "estimatedCostInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["requested", "confirmed", "in_transit", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "farmerUid", "originVillage", "targetMandi", "vehicleType", "isShared", "quantityTons", "estimatedCostInr", "status", "createdAt", "updatedAt"]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Tracked collective selling or buyer order across the 5-step workflow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fpoAdminUid": { "type": "string", "maxLength": 128 },
+        "crop": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "quantityQuintals": { "type": "number" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "fpoName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "transportInfo": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["request_submitted", "fpo_verified", "vehicle_assigned", "delivered", "payment_credited"] },
+        "estimatedAmountInr": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "farmerUid", "crop", "quantityQuintals", "buyerName", "fpoName", "status", "estimatedAmountInr", "createdAt", "updatedAt"]
+    },
+    "BuyerRequirement": {
+      "title": "BuyerRequirement",
+      "description": "Bulk commodity requirement posted by a buyer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "commodity": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "quantityTons": { "type": "number" },
+        "targetPricePerQuintal": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "fulfilled", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "buyerUid", "buyerName", "organization", "location", "commodity", "grade", "quantityTons", "targetPricePerQuintal", "status", "createdAt"]
+    },
+    "SavedSchemeNote": {
+      "title": "SavedSchemeNote",
+      "description": "Farmer saved government scheme and personal application notes.",
+      "type": "object",
+      "properties": {
+        "schemeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "notes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["saved", "applying", "submitted"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schemeId", "ownerId", "status", "updatedAt"]
+    },
+    "SoilReport": {
+      "title": "SoilReport",
+      "description": "Extracted and analyzed soil health test metrics owned by the farmer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmProfileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "sourceType": { "type": "string", "enum": ["gemini_extracted", "sample_demo"] },
+        "summary": { "type": "string", "maxLength": 1600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "farmProfileId", "fileName", "sourceType", "summary", "createdAt"]
+    },
+    "CropScanRecord": {
+      "title": "CropScanRecord",
+      "description": "Saved Gemini Vision crop leaf/plant observation record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "crop": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "plantPart": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "observedSymptoms": { "type": "string", "maxLength": 800 },
+        "confidenceNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "crop", "plantPart", "observedSymptoms", "createdAt"]
+    },
+    "SavedSeasonalPlan": {
+      "title": "SavedSeasonalPlan",
+      "description": "Farmer saved seasonal crop and input recommendation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "season": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "cropOrActivity": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "rationale": { "type": "string", "maxLength": 800 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "season", "cropOrActivity", "updatedAt"]
+    },
+    "NotificationPreference": {
+      "title": "NotificationPreference",
+      "description": "Farmer email and alert opt-in preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "emailConsent": { "type": "boolean" },
+        "emailAddress": { "type": "string", "maxLength": 160 },
+        "marketAlerts": { "type": "boolean" },
+        "schemeAlerts": { "type": "boolean" },
+        "seasonalAlerts": { "type": "boolean" },
+        "transportAlerts": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "emailConsent", "marketAlerts", "schemeAlerts", "seasonalAlerts", "transportAlerts", "updatedAt"]
+    },
+    "TransportListingReport": {
+      "title": "TransportListingReport",
+      "description": "User report flagging a misleading or suspicious transport listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "listingId", "reason", "createdAt"]
+    },
+    "RegisteredBuyerProfile": {
+      "title": "RegisteredBuyerProfile",
+      "description": "Buyer Portal registration and business KYC profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "businessType": { "type": "string", "enum": ["Wholesaler", "Retailer", "Food Processor", "Exporter", "FPO Buyer", "Institutional Buyer"] },
+        "verificationStatus": { "type": "string", "enum": ["demo_unverified", "verified"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "id", "buyerName", "organization", "state", "district", "city", "businessType", "verificationStatus", "updatedAt"]
+    },
+    "ProduceListing": {
+      "title": "ProduceListing",
+      "description": "Farmer produce listing for direct buyer discovery (public lot metadata without private farmer reserve price).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cropName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "grade": { "type": "string", "enum": ["Grade A", "FAQ", "Export Grade"] },
+        "availableQuantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["Quintal", "Ton"] },
+        "expectedPricePerUnit": { "type": "number" },
+        "state": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "paused", "sold"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "farmerUid", "cropName", "grade", "availableQuantity", "unit", "expectedPricePerUnit", "state", "district", "status", "createdAt", "updatedAt"]
+    },
+    "ProduceOffer": {
+      "title": "ProduceOffer",
+      "description": "Buyer-to-farmer price offer and multi-round counter-offer negotiation record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "farmerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "offerPricePerUnit": { "type": "number" },
+        "quantity": { "type": "number" },
+        "status": { "type": "string", "enum": ["New Offer", "Under Review", "Counter Offer Sent", "Accepted", "Rejected", "Expired"] },
+        "lastTurnBy": { "type": "string", "enum": ["buyer", "farmer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "listingId", "farmerUid", "buyerUid", "offerPricePerUnit", "quantity", "status", "lastTurnBy", "createdAt", "updatedAt"]
+    },
+    "DirectMarketplaceOrder": {
+      "title": "DirectMarketplaceOrder",
+      "description": "9-stage farmer-to-buyer order created upon explicit offer acceptance with buyer transport arrangement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "offerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "farmerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "stage": {
+          "type": "string",
+          "enum": ["offer_accepted", "order_confirmed", "pickup_scheduled", "vehicle_assigned", "produce_picked_up", "in_transit", "delivered", "payment_status_updated", "order_completed"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "listingId", "offerId", "farmerUid", "buyerUid", "stage", "createdAt", "updatedAt"]
+    },
+    "DemoResetLog": {
+      "title": "DemoResetLog",
+      "description": "Audit log of admin-authorized demo data restoration runs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resetAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "resetAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Top-level user account document with role and display metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/FarmerPrivateProfile" },
+      "description": "Private PII and detailed land/crop profile accessible strictly by the owning user or admin."
+    },
+    "/users/{userId}/registeredFarms/{farmId}": {
+      "schema": { "$ref": "#/entities/FarmerPrivateProfile" },
+      "description": "Additional newly registered farmer profiles isolated under the owning account."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/FarmDocument" },
+      "description": "Private agricultural document vault entries owned by the farmer."
+    },
+    "/users/{userId}/savedSchemes/{schemeId}": {
+      "schema": { "$ref": "#/entities/SavedSchemeNote" },
+      "description": "Saved government schemes and personal application notes for the farmer."
+    },
+    "/users/{userId}/soilReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SoilReport" },
+      "description": "Saved soil health report analyses owned by the farmer."
+    },
+    "/users/{userId}/cropScans/{scanId}": {
+      "schema": { "$ref": "#/entities/CropScanRecord" },
+      "description": "Saved plant health and crop photo scan history owned by the farmer."
+    },
+    "/users/{userId}/savedSeasonalPlans/{planId}": {
+      "schema": { "$ref": "#/entities/SavedSeasonalPlan" },
+      "description": "Saved seasonal crop and activity recommendations."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/NotificationPreference" },
+      "description": "User consent and granular alert preferences."
+    },
+    "/fpoPools/{poolId}": {
+      "schema": { "$ref": "#/entities/FpoPool" },
+      "description": "Collective FPO selling pools viewable by authenticated users and managed by FPO admins."
+    },
+    "/fpoPools/{poolId}/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/PoolContribution" },
+      "description": "Produce contributions linked to a specific FPO pool."
+    },
+    "/transportBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/TransportBooking" },
+      "description": "Transport and shared truck reservations owned by the farmer."
+    },
+    "/transportReports/{reportId}": {
+      "schema": { "$ref": "#/entities/TransportListingReport" },
+      "description": "Suspicious transport listing reports submitted by signed-in users."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Collective selling and marketplace orders tracked across 5 status steps."
+    },
+    "/buyerRequirements/{reqId}": {
+      "schema": { "$ref": "#/entities/BuyerRequirement" },
+      "description": "Bulk commodity procurement requirements posted by buyers."
+    },
+    "/registeredBuyers/{buyerId}": {
+      "schema": { "$ref": "#/entities/RegisteredBuyerProfile" },
+      "description": "Registered buyer profiles isolated per buyer account."
+    },
+    "/produceListings/{listingId}": {
+      "schema": { "$ref": "#/entities/ProduceListing" },
+      "description": "Farmer produce marketplace listings across India."
+    },
+    "/produceOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/ProduceOffer" },
+      "description": "Multi-round buyer-to-farmer price offers and counter-offers."
+    },
+    "/marketplaceOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/DirectMarketplaceOrder" },
+      "description": "9-stage farmer-to-buyer direct orders and transport arrangements."
+    },
+    "/demoResetLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DemoResetLog" },
+      "description": "Admin-only audit logs when demonstration data is restored."
+    }
+  }
+}

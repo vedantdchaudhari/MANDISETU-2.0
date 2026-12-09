@@ -1,0 +1,6 @@
+{
+  "name": "MANDISETU 2.0",
+  "description": "AI-powered farmer intelligence and transparent agricultural marketplace connecting Indian farmers, FPOs, verified buyers, mandi price analytics, transport, and government schemes.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
